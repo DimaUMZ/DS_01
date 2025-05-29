@@ -1,16 +1,8 @@
-import sys
+from sys import argv, exit
 
 class Rassilka:
     ''''''    
     def __init__(self):
-        '''inicializaci9I'''
-        self.clients = []
-        self.participants = []
-        self.recipients = []
-        self.baza()        
-        
-        
-    def baza(self):
         '''eto baza'''
         self.clients = ['andrew@gmail.com', 'jessica@gmail.com', 'ted@mosby.com', 'john@snow.is', 'bill_gates@live.com', 'mark@facebook.com', 'elon@paypal.com', 'jessica@gmail.com']
         self.participants = ['walter@heisenberg.com', 'vasily@mail.ru', 'pinkman@yo.org', 'jessica@gmail.com', 'elon@paypal.com', 'pinkman@yo.org', 'mr@robot.gov', 'eleven@yahoo.com']
@@ -27,10 +19,10 @@ class Rassilka:
     
     def vvod(self) -> str:
         '''input'''
-        if len(sys.argv) != 2:  
-            sys.exit()
+        if len(argv) != 2:  
+            exit()
             
-        lal = sys.argv[1]
+        lal = argv[1]
         return lal.lower()
     
     def chto_vivod(self, zapros) -> list | None:
@@ -38,19 +30,21 @@ class Rassilka:
         prikol_iz_stepika = {'call_center':self.spam(), 
                              'potential_clients':self.ychastniki(), 
                              'loyalty_program':self.klient_ne_ychas()}
+        if zapros not in prikol_iz_stepika:
+            raise ValueError("Invalid argument")
         return prikol_iz_stepika.get(zapros)
         
 
 def main():
     '''sborka'''
-    mem = Rassilka()
-    one = mem.vvod()
-    two = mem.chto_vivod(one)
-    if two is not None:
-        print(two)
-    else:
-        print("Ne to vvodish, vnimatekney") # voobshe eto i ne nado bilo delat po zadaniy
-        sys.exit(1)
+    try:
+        mem = Rassilka()
+        user_input = mem.vvod()
+        result = mem.chto_vivod(user_input)
+        print(result)
+    except Exception as e:
+        print(f"Error: {e}")
+        exit()
 
         
 if __name__ == '__main__':

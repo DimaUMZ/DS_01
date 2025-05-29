@@ -1,15 +1,17 @@
-import sys
+from sys import argv, exit
 
 
 class Pika4y:
-    
+    '''4tenie, formatirovanie i zapis v fail'''
     def tiktok(self) -> str:
-        if len(sys.argv) != 2:
-            sys.exit()
-        lol = sys.argv[1]
+        '''input'''
+        if len(argv) != 2:
+            exit()
+        lol = argv[1]
         return lol.lower()
     
     def otkritie(self, input_file) -> list:
+        '''Otkritie, 4tenie faila, preobrazovanie i zapis v spisok'''
         with open(input_file, 'r', encoding = 'utf-8') as f:
             email = f.read().splitlines()
         
@@ -24,6 +26,7 @@ class Pika4y:
         return spisok
         
     def zapis(self, norm:list) -> None:
+        '''otkritie faila i zapis v nego iz spiska'''
         with open('employees.tsv', 'w', encoding='utf-8') as f:
             f.write("Name\tSurname\tE-mail\n")
             f.write('\n'.join(norm))

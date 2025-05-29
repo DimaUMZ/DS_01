@@ -1,16 +1,10 @@
-import sys
+from sys import stdout, argv, exit
 
 
 class Denyshka:
     '''da toshe samoe 4to i v ex02'''
     
     def __init__(self):
-        '''inicializaci9I bazi -_-'''
-        self.COMPANIES = {}
-        self.STOCKS = {}
-        self.baza_dannih() 
-    
-    def baza_dannih(self) -> None:
         '''sama baza'''
         self.COMPANIES = {
             'Apple': 'AAPL',
@@ -27,19 +21,20 @@ class Denyshka:
             'TSLA': 724.88,
             'NOK': 3.37
         }
+
         
     def get_zapros(self) -> str:  
         '''input, bolshie bykvo otda4a'''      
-        if len(sys.argv) != 2:  
-            sys.exit()
+        if len(argv) != 2:  
+            exit()
             
-        company = sys.argv[1]
+        company = argv[1]
         return company.upper()
     
     def proverka_name(self, company: str) -> str | None:  
         '''proverka 4to vvedenoe ravno zna4eniyu slovar9I, vozvrashaem kly4'''
         if company not in self.STOCKS:
-            sys.stdout.write("Unknown company\n")
+            stdout.write("Unknown company\n") 
             return None
         else:
             for key, value in self.COMPANIES.items():
@@ -47,7 +42,7 @@ class Denyshka:
                     return key
                 
     def vivod_deneg(self,company: str) -> float | None:
-        '''ishem stoimost po kly4y'''
+        '''ishem stoimost po kly4y, moshno bilo dobavit v funkciy proverka...'''
         pep = self.STOCKS.get(company)
         return pep
     

@@ -1,16 +1,10 @@
-import sys
+from sys import argv, exit, stdout
 
 
 class Denyshka:
     '''klass dl9I otobrssheni9I stoimosti akcii'''
     
     def __init__(self):
-        '''inicializaci9I bazi dannih, dobavil v argymenti klassa'''
-        self.COMPANIES = {}
-        self.STOCKS = {}
-        self.baza_dannih() 
-    
-    def baza_dannih(self) -> None:
         '''baza dannih'''
         self.COMPANIES = {
             'Apple': 'AAPL',
@@ -27,19 +21,20 @@ class Denyshka:
             'TSLA': 724.88,
             'NOK': 3.37
         }
+
         
     def get_zapros(self) -> str: 
         '''terminalniy input, vozvrashaem s zaglavnoy'''       
-        if len(sys.argv) != 2:  
-            sys.exit()
+        if len(argv) != 2:  
+            exit()
             
-        company = sys.argv[1]
+        company = argv[1]
         return company.capitalize()
     
     def proverka(self, company: str) -> float | None:  
-        '''snachala iz odnogo slovary9I po slu4y dostaem zna4enie, a potom iz vtorogo slovar9I po klu4y i otdaem'''
+        '''snachala iz odnogo slovary9I po slu4y dostaem zna4enie, a potom iz vtorogo slovar9I po klu4y i otdaem, esli ni4ego ne nashli to None'''
         if company not in self.COMPANIES:
-            sys.stdout.write("Unknown company\n")
+            stdout.write("Unknown company\n") # Reshil poprobovat vmesto printa, ne ydobnaya figna, type nado 9Ivno propisivat dl9I vsego krome str
             return None
         else:
             abrivauta = self.COMPANIES.get(company)
@@ -47,11 +42,11 @@ class Denyshka:
     
     
 def main():
-    '''sborka etogo gawwwwokoda'''
+    '''sborka etogo vsego'''
     mem = Denyshka()
     company_name = mem.get_zapros()  
     stoimost = mem.proverka(company_name) 
-    
+    '''esli 4to to nashlos to vivodim, tyt y vseh oshibka potomy 4to vivod nyshno 2 4isla posle zap9Itoy'''
     if stoimost is not None:
         print(f"{stoimost:.2f}")
 

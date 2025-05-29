@@ -1,21 +1,22 @@
-import sys
+from sys import argv, exit
 
 
 class Mem:
     
-    def chitay(self, mail) -> str:
+    def chitay(self, mail) -> str:  # type: ignore
+        '''input mail i ishy v faile i vivoshy im9I'''
         with open('employees.tsv', 'r', encoding = 'utf-8') as f:
             stroki = f.read().splitlines()
             
-        for i in stroki[1:]: # aaaaaaaaaaaaaaaaaaaaaaaa
+        for i in stroki[1:]: # Ybiraem pervyy stroky
             j = i.split('\t')
             if j[2] == mail:
                 return j[0]
     
     def vvod(self) -> str:
-        if len(sys.argv) != 2:
-            sys.exit()
-        name = sys.argv[1]
+        if len(argv) != 2:
+            exit()
+        name = argv[1]
         return name
     
 def main():

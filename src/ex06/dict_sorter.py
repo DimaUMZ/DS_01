@@ -3,10 +3,6 @@ class Veselo:
     
     def __init__(self):
         '''iniciliziryem bazy'''
-        self.list_of_tuples = []
-        self.baza()    
-    
-    def baza(self) -> None:
         self.list_of_tuples = [
         ('Russia', '25'),
         ('France', '132'),
@@ -32,8 +28,8 @@ class Veselo:
         
     def sortir(self) -> None:
         '''sortirovka po zna4eniy...'''
-        slovar = {country: int(value) for country, value in self.list_of_tuples}
-        sorted_slovar = sorted(slovar.items(), key=lambda item: (-item[1], item[0]))
+        slovar = {country: int(number) for country, number in self.list_of_tuples}
+        sorted_slovar = sorted(slovar.items(), key=lambda item: (-item[1], item[0])) # sorirovka po zna4eniy, lol, reverse moshno bilo esli toka po cifram
         for country, _ in sorted_slovar:
             print(country)
         

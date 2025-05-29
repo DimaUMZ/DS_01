@@ -2,11 +2,6 @@ class Veselo:
     """preobrazovanie korteshey d slovar"""
     
     def __init__(self):
-        '''inicializiryem bazy'''
-        self.list_of_tuples = []
-        self.baza()    
-    
-    def baza(self) -> None:
         '''baza danih'''
         self.list_of_tuples = [
         ('Russia', '25'),

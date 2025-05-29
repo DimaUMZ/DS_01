@@ -25,7 +25,7 @@ class Rassilka:
         lal = argv[1]
         return lal.lower()
     
-    def chto_vivod(self, zapros) -> list | None:
+    def chto_vivod(self, zapros:str) -> list | None:
         '''v slovare po klu4y vizivaem function'''
         prikol_iz_stepika = {'call_center':self.spam(), 
                              'potential_clients':self.ychastniki(), 

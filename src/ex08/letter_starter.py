@@ -3,7 +3,7 @@ from sys import argv, exit
 
 class Mem:
     
-    def chitay(self, mail) -> str:  # type: ignore
+    def chitay(self, mail:str) -> str:  # type: ignore
         '''input mail i ishy v faile i vivoshy im9I'''
         with open('employees.tsv', 'r', encoding = 'utf-8') as f:
             stroki = f.read().splitlines()

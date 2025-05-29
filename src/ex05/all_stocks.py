@@ -32,7 +32,7 @@ class Volan_de_mort:
             pepka = self.preobrazovanie(i) # vizivaem funciy v cikle
             print(pepka)
     
-    def preobrazovanie(self, name) -> str:
+    def preobrazovanie(self, name:str) -> str:
         item = name.strip() # eshe raz na vs9Ikiy sly4ai
         for company, ticker in self.COMPANIES.items():
             if item.lower() == company.lower():

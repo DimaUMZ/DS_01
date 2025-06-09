@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 class Veselo:
     '''delsem slovar i sortirovka po zna4eny(wtf) esli zna4eniy neskolko to po alfavity'''
     

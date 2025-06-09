@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import sys
 
 class CaesarCipher:
@@ -10,7 +11,7 @@ class CaesarCipher:
         """Проверяет, содержит ли текст не-латинские символы"""
         for char in text:
             if char.isalpha() and char not in self.alphabet and char not in self.upper_alphabet:
-                raise ValueError("The script does not support your language yet")
+                raise ValueError("На английском пожалуйста")
     
     def shift_char(self, char, shift, operation):
         """Сдвигает символ на указанное количество позиций"""
@@ -38,17 +39,17 @@ class CaesarCipher:
 
 def main():
     if len(sys.argv) != 4:
-        raise ValueError("Usage: python caesar.py [encode|decode] 'text' shift")
+        raise ValueError("Формат ввода: python3 caesar.py (encode или decode) 'text' shift")
     
     operation = sys.argv[1]
     text = sys.argv[2]
     try:
         shift = int(sys.argv[3])
     except ValueError:
-        raise ValueError("Shift must be an integer")
+        raise ValueError("Должно быть целое число")
     
     if operation not in ['encode', 'decode']:
-        raise ValueError("Operation must be 'encode' or 'decode'")
+        raise ValueError("Должен вводить 'encode' или 'decode'")
     
     cipher = CaesarCipher()
     try:
